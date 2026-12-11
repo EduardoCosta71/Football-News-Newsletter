@@ -91,30 +91,65 @@
 
                 {% for partida in partidas %}
 
-                <article class="card-jogo">
+                
+<article class="card-jogo">
 
-                    <!-- Card de jogo -->
-                    <h3>{{ partida.homeTeam.name }} vs {{ partida.awayTeam.name }}</h3>
+    <!-- Times e escudos -->
+    <div class="times-jogo">
 
-                    <p>Status: {{ partida.status }}</p>
+        <div class="time-jogo">
 
-                    <p>{{ partida.venue }}</p>
+            {% if partida.homeTeam.crest %}
+                <img src="{{ partida.homeTeam.crest }}"
+                     alt="Escudo {{ partida.homeTeam.name }}">
+            {% endif %}
 
-                    <!-- Placar -->
-                    {% if partida.score.fullTime.home is not none
-                        and partida.score.fullTime.away is not none %}
+            <h3>{{ partida.homeTeam.name }}</h3>
 
-                        <p> Placar: {{ partida.score.fullTime.home }} - {{ partida.score.fullTime.away }}</p>
+        </div>
 
-                        {% else %}
+        <span class="separador-times">VS</span>
 
-                        <p> Placar: Aguardando resultado</p>
+        <div class="time-jogo">
 
-                    {% endif %}
+            {% if partida.awayTeam.crest %}
+                <img src="{{ partida.awayTeam.crest }}"
+                     alt="Escudo {{ partida.awayTeam.name }}">
+            {% endif %}
 
-                    <p>Data: {{ partida.utcDate }}</p>
+            <h3>{{ partida.awayTeam.name }}</h3>
 
-                </article>
+        </div>
+
+    </div>
+
+    <!-- Status -->
+    <p>Status: {{ partida.status }}</p>
+
+    <!-- Estádio -->
+    <p>{{ partida.venue or "Estádio não informado" }}</p>
+
+    <!-- Placar -->
+    {% if partida.score.fullTime.home is not none
+        and partida.score.fullTime.away is not none %}
+
+        <p>
+            Placar: {{ partida.score.fullTime.home }}
+            - {{ partida.score.fullTime.away }}
+        </p>
+
+    {% else %}
+
+        <p>Placar: Aguardando resultado</p>
+
+    {% endif %}
+
+    <!-- Data -->
+    <p>Data: {{ partida.utcDate }}</p>
+
+</article>
+
+                
 
                 {% else %}
 
