@@ -1,7 +1,10 @@
+import token
+
 from flask import Flask, render_template, redirect, url_for, session, request
 import pyodbc
 import re
 from app.database import get_db_connection
+import secrets
 
 def inscricoes_app(app):
 
@@ -44,6 +47,8 @@ def inscricoes_app(app):
             if email_existe(email):
                     return "Este email já está inscrito.", 409
 
+            token = secrets.token_urlsafe(32)
+
             conn = get_db_connection()
 
             try:
@@ -51,8 +56,8 @@ def inscricoes_app(app):
                 cursor = conn.cursor()
 
                 cursor.execute("""INSERT INTO Inscritos
-                              (Nome, Email) VALUES (?, ?)""",
-                              (nome, email))
+                              (Nome, Email, TokenCancelamento) VALUES (?, ?, ?)""",
+                              (nome, email, token))
 
             
                 conn.commit()
@@ -63,3 +68,35 @@ def inscricoes_app(app):
             return redirect(url_for('inscricao'))
 
         return render_template('inscricao.html')
+
+
+    @app.route('/cancelar_inscricao/<token>', methods=["GET", "POST"])
+    def cancelar_inscricao(token):
+
+        conn = get_db_connection()
+
+        try:
+
+            cursor = conn.cursor()
+
+            cursor.execute("SELECT * FROM Inscritos WHERE TokenCancelamento = ?", (token,))
+            inscrito = cursor.fetchone()
+            
+            if not inscrito:
+
+                 return "Token inválido. Não foi possível cancelar a inscrição.", 404
+
+            if request.method == "POST":
+                 
+                cursor.execute("DELETE FROM Inscritos WHERE TokenCancelamento = ?", (token,))
+
+                conn.commit()
+
+                return render_template('cancelar_inscricao.html', sucesso=True)
+
+        
+            return render_template('cancelar_inscricao.html', token=token, sucesso=False)
+
+        finally:
+            conn.close()
+         

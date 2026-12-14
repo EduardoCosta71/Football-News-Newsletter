@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cancelar_inscricao.css') }}">
+    <title>{% if sucesso %}Inscrição cancelada{% else %}Cancelar Inscrição{% endif %} | Newsletter de Futebol</title>
+</head>
+
+<body class="{% if sucesso %}success-page{% endif %}">
+
+    {% if sucesso %}
+
+    <main class="success-card">
+
+        <span class="success-icon" aria-hidden="true">✓</span>
+
+        <h1>Inscrição cancelada</h1>
+
+        <p role="status">Inscrição cancelada com sucesso.</p>
+        <a href="{{ url_for('inscricao') }}">Voltar para a página inicial</a>
+
+    </main>
+
+    {% else %}
+
+    <h2>Cancelar Inscrição</h2>
+
+    <p>Tem certeza de que deseja cancelar sua inscrição?</p>
+
+    <form method="POST">
+        <button type="submit">Cancelar Inscrição</button>
+    </form>
+
+    <a href="{{ url_for('inscricao') }}">Não, quero continuar inscrito</a>
+    
+    {% endif %}
+
+</body>
+</html>
