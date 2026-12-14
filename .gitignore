@@ -1,33 +1,19 @@
-.venv/
-__pycache__/
-*.py[cod]
 
+# Variáveis de ambiente
 .env
-
-.vscode/
-
+.env.*
 
 # Ambiente virtual
 .venv/
 venv/
 
-# Variáveis de ambiente e segredos
-.env
-.env.*
-
-# Permite compartilhar apenas o exemplo
-!.env.example
-
 # Python
 __pycache__/
 *.py[cod]
 
-# Configurações do editor
+# Configurações locais
 .vscode/
+.idea/
 
 # Logs
 *.log
-
-.testar_banco.py
-
-
