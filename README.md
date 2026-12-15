@@ -14,7 +14,6 @@ A aplicação também permite que usuários realizem inscrições para receber c
 - **Flask:** desenvolvimento da aplicação web.
 - **SQL Server:** armazenamento de usuários inscritos e notícias.
 - **HTML e CSS:** estrutura e estilização das páginas.
-- **JavaScript:** funcionalidades da interface.
 - **n8n:** automação dos processos de coleta e processamento de notícias.
 - **Google Gemini:** geração de resumos utilizando Inteligência Artificial.
 - **GNews API:** obtenção de notícias esportivas.
@@ -28,6 +27,7 @@ A aplicação também permite que usuários realizem inscrições para receber c
 - Armazenamento de informações utilizando SQL Server.
 - Automação da coleta e do processamento de notícias.
 - Geração de resumos de notícias com Inteligência Artificial.
+- Cancelamento de inscricação.
 
 ## Estrutura do projeto
 
@@ -89,9 +89,9 @@ python run.py
 
 ## Status do projeto
 
-Em desenvolvimento.
+Primeira versão do projeto concluída!.
 
-A aplicação web e as integrações com APIs estão sendo desenvolvidas. A automação com n8n e a integração com Inteligência Artificial estão em fase de implementação.
+Aplicação web desenvolvida, rotas completas, apis ajustadas e automação com n8n concluída e testada.
 
 ## Autor
 
